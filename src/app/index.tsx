@@ -1,98 +1,70 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+type SinhVien = {
+  ten: string;
+  diemSo: number;
+  diemRenLuyen: number;
+};
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+const danhSach: SinhVien[] = [
+  { ten: "Nguyen Van A", diemSo: 8.9, diemRenLuyen: 7 },
+  { ten: "Nguyen Van B", diemSo: 4.9, diemRenLuyen: 10 },
+  { ten: "Nguyen Van D", diemSo: 10, diemRenLuyen: 10 },
+  { ten: "Nguyen Van E", diemSo: 10, diemRenLuyen: 2 },
+];
+
+// Tạo bản sao rồi sắp xếp giảm dần, không làm thay đổi mảng gốc
+const theoDiemSo = [...danhSach].sort((a, b) => b.diemSo - a.diemSo);
+const theoRenLuyen = [...danhSach].sort(
+  (a, b) => b.diemRenLuyen - a.diemRenLuyen,
+);
+
+export default function BaiTap1() {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
+    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <Text style={styles.title}>
+        Danh sách sinh viên có điểm số từ cao xuống thấp:
+      </Text>
+      {theoDiemSo.map((sv) => (
+        <Text key={"so-" + sv.ten} style={styles.item}>
+          {sv.ten}: {sv.diemSo}
+        </Text>
+      ))}
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
+      <View style={styles.spacer} />
 
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+      <Text style={styles.title}>
+        Danh sách sinh viên có điểm rèn luyện từ cao xuống thấp:
+      </Text>
+      {theoRenLuyen.map((sv) => (
+        <Text key={"rl-" + sv.ten} style={styles.item}>
+          {sv.ten}: {sv.diemRenLuyen}
+        </Text>
+      ))}
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    backgroundColor: "#FFFFFF",
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  content: {
+    padding: 24,
   },
   title: {
-    textAlign: 'center',
+    fontSize: 26,
+    fontWeight: "bold",
+    color: "#000000",
+    marginBottom: 6,
   },
-  code: {
-    textTransform: 'uppercase',
+  item: {
+    fontSize: 16,
+    color: "#000000",
+    marginBottom: 4,
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+  spacer: {
+    height: 6,
   },
 });
