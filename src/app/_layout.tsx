@@ -1,18 +1,37 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { Stack } from "expo-router";
+import { PaperProvider } from "react-native-paper";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
+const orangeHeader = {
+  headerStyle: { backgroundColor: "#f4511e" },
+  headerTintColor: "#fff",
+  headerTitleStyle: { fontWeight: "bold" as const },
+};
 
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <PaperProvider
+      settings={{ icon: (props: any) => <MaterialCommunityIcons {...props} /> }}
+    >
+      <Stack>
+        <Stack.Screen name="index" options={{ title: "Lab 9" }} />
+        <Stack.Screen name="animation" options={{ title: "Animation Demo" }} />
+        <Stack.Screen name="screen2" options={{ title: "Route Parameters" }} />
+        <Stack.Screen name="posts" options={{ title: "Bài 2 - Posts" }} />
+        <Stack.Screen
+          name="post-detail"
+          options={{ title: "Chi tiết bài viết" }}
+        />
+        <Stack.Screen
+          name="friends"
+          options={{ title: "Danh Sách Bạn Bè", ...orangeHeader }}
+        />
+        <Stack.Screen
+          name="add-friend"
+          options={{ title: "Thêm Bạn Bè", ...orangeHeader }}
+        />
+        <Stack.Screen name="timers" options={{ title: "Bài 4 - Countdown" }} />
+      </Stack>
+    </PaperProvider>
   );
 }
