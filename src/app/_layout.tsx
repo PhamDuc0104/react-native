@@ -1,18 +1,24 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { Stack } from "expo-router";
+import { PaperProvider } from "react-native-paper";
+import { Provider } from "react-redux";
+import store from "../store/Store";
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
-
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
+export default function RootLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <Provider store={store}>
+      <PaperProvider
+        settings={{
+          icon: (props: any) => <MaterialCommunityIcons {...props} />,
+        }}
+      >
+        <Stack>
+          <Stack.Screen name="index" options={{ title: "Lab 8" }} />
+          <Stack.Screen name="tasks" options={{ title: "Bài 1 - Task List" }} />
+          <Stack.Screen name="contacts" options={{ title: "Contacts" }} />
+          <Stack.Screen name="add-contact" options={{ title: "AddContact" }} />
+        </Stack>
+      </PaperProvider>
+    </Provider>
   );
 }
